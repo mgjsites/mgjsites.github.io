@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MGJ – Criação de sites em Campinas</title>
+<meta name="description" content="Sites simples e completos para o seu negócio, prontos em 3 dias. Matteo, Guilherme e João.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap">
+<style>
+:root{--bg:#fafafa;--fg:#111;--mut:#5c5c5c;--line:#d8d8d8;--inv-bg:#111;--inv-fg:#fafafa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--fg:#f2f2f2;--mut:#a0a0a0;--line:#2e2e2e;--inv-bg:#f2f2f2;--inv-fg:#0e0e0e}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--fg:#f2f2f2;--mut:#a0a0a0;--line:#2e2e2e;--inv-bg:#f2f2f2;--inv-fg:#0e0e0e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.02em;text-decoration:none}
+.brand svg{width:30px;height:30px}
+nav a{margin-left:20px;text-decoration:none;color:var(--mut);font-weight:500}
+nav a:hover{color:var(--fg)}
+.hero{position:relative;overflow:hidden;margin-top:8px;padding:56px 28px 64px;background:var(--inv-bg);color:var(--inv-fg);border-radius:22px}
+.hero h1{position:relative;font-weight:800;font-size:clamp(38px,8.4vw,80px);line-height:1.02;letter-spacing:-.03em;max-width:14ch}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(.7em);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(1){animation-delay:.1s}.hero h1 span:nth-child(2){animation-delay:.18s}.hero h1 span:nth-child(3){animation-delay:.26s}.hero h1 span:nth-child(4){animation-delay:.34s}.hero h1 span:nth-child(5){animation-delay:.42s}.hero h1 span:nth-child(6){animation-delay:.6s}.hero h1 span:nth-child(7){animation-delay:.68s}.hero h1 span:nth-child(8){animation-delay:.76s}.hero h1 span:nth-child(9){animation-delay:.84s}
+.hero p{position:relative;margin-top:24px;max-width:40ch;font-size:20px;opacity:0;animation:up .7s .5s forwards}
+.mark{position:absolute;right:-30px;top:-30px;width:min(60vw,320px);height:auto;opacity:.22;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.mark path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .2s ease-out forwards}
+.hero .btn{position:relative;background:var(--inv-fg);color:var(--inv-bg);opacity:0;animation:up .7s 1.1s forwards,pulse 2.2s 2s infinite}
+.marquee{overflow:hidden;margin:28px 0 0;border-block:1px solid var(--line);padding:14px 0}
+.track{display:flex;width:max-content;animation:slide 24s linear infinite}
+.track span{padding-right:44px;font-weight:800;font-size:22px;white-space:nowrap}
+.track span::after{content:"\2726";margin-left:44px}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(160,160,160,.65)}70%,100%{box-shadow:0 0 0 20px rgba(160,160,160,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.hero h1 span,.hero p,.hero .btn{opacity:1;transform:none}.mark path{stroke-dashoffset:0}}
+.btn{display:inline-block;margin-top:32px;padding:15px 26px;background:var(--inv-bg);color:var(--inv-fg);font-weight:600;text-decoration:none;border-radius:999px}
+.btn:hover{opacity:.85}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:800;font-size:clamp(28px,5vw,44px);letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
+.sub{color:var(--mut);max-width:50ch;margin-bottom:36px}
+.plan{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:28px 0;border-top:1px solid var(--line)}
+.plan:last-of-type{border-bottom:1px solid var(--line)}
+.plan h3{font-size:24px;font-weight:600}
+.price{font-size:36px;font-weight:800;letter-spacing:-.02em;text-align:right}
+.price small{display:block;font-size:14px;font-weight:400;color:var(--mut);letter-spacing:0}
+.plan ul{grid-column:1;list-style:none;padding:0;color:var(--mut)}
+.plan li::before{content:"– "}
+.plan.main{background:var(--inv-bg);color:var(--inv-fg);padding:28px 22px;border-radius:14px;margin:10px 0;border:0}
+.plan.main ul,.plan.main small{color:inherit;opacity:.75}
+.pay{margin-top:24px;color:var(--mut)}
+.people{list-style:none;padding:0}
+.people li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.people li:last-child{border-bottom:1px solid var(--line)}
+.people b{font-size:22px;font-weight:600}
+.people span{display:block;color:var(--mut);font-size:15px}
+.wa{padding:11px 20px;border:2px solid var(--fg);border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
+.wa:hover{background:var(--fg);color:var(--bg)}
+footer{padding:36px 0 48px;color:var(--mut);font-size:15px}
+@media (max-width:560px){.plan{grid-template-columns:1fr}.price{text-align:left}.people li{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="#" aria-label="MGJ, início">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 5 35 33H5Z"/></svg>MGJ</a>
+<nav><a href="#planos">Planos</a><a href="#contato">Contato</a></nav>
+</header>
+<main>
+<div class="hero">
+<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M20 5 35 33H5Z"/></svg>
+<h1><span>Quem</span> <span>não</span> <span>está</span> <span>no</span> <span>Google,</span> <span>perde</span> <span>cliente</span> <span>todo</span> <span>dia.</span></h1>
+<p>A MGJ coloca o seu negócio na internet em 3 dias. A partir de R$ 200.</p>
+<a class="btn" href="#contato">Quero minha prévia sem compromisso</a>
+</div>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Site em 3 dias</span><span>A partir de R$ 200</span><span>Prévia sem compromisso</span><span>Aparece no Google</span><span>Site em 3 dias</span><span>A partir de R$ 200</span><span>Prévia sem compromisso</span><span>Aparece no Google</span></div></div>
+<section id="planos">
+<h2>Planos</h2>
+<p class="sub">Escolha o que cabe no seu negócio. Dá para começar pequeno e crescer depois.</p>
+<div class="plan">
+<h3>Simples</h3><div class="price">R$ 200</div>
+<ul><li>1 página completa</li><li>Botão de WhatsApp</li><li>Fotos, endereço e mapa</li><li>Aparece no Google</li><li>Pronto em 3 dias</li></ul>
+</div>
+<div class="plan main">
+<h3>Completo</h3><div class="price">R$ 500</div>
+<ul><li>Tudo do plano Simples</li><li>Até 4 páginas</li><li>Agendamento ou cardápio</li><li>Área de serviços</li></ul>
+</div>
+<div class="plan">
+<h3>Manutenção</h3><div class="price">R$ 97<small>por mês</small></div>
+<ul><li>Nós cuidamos e atualizamos o seu site</li></ul>
+</div>
+<p class="pay">Pagamento por Pix ou em 2x no cartão.</p>
+</section>
+<section id="contato">
+<h2>Quer ver o seu site antes de pagar?</h2>
+<p class="sub">Chame um de nós no WhatsApp. Fazemos uma prévia do seu site, sem compromisso.</p>
+<ul class="people">
+<li><div><b>Matteo Luchini</b><span>+55 19 99762-4255</span></div><a class="wa" href="https://wa.me/5519997624255?text=Ol%C3%A1%2C%20quero%20uma%20pr%C3%A9via%20do%20meu%20site!">Chamar no WhatsApp</a></li>
+<li><div><b>Guilherme Fabri</b><span>+55 19 99576-2993</span></div><a class="wa" href="https://wa.me/5519995762993?text=Ol%C3%A1%2C%20quero%20uma%20pr%C3%A9via%20do%20meu%20site!">Chamar no WhatsApp</a></li>
+<li><div><b>João Ré</b><span>+55 16 97406-3030</span></div><a class="wa" href="https://wa.me/5516974063030?text=Ol%C3%A1%2C%20quero%20uma%20pr%C3%A9via%20do%20meu%20site!">Chamar no WhatsApp</a></li>
+</ul>
+</section>
+</main>
+<footer>MGJ · Matteo, Guilherme e João · Criação de sites e soluções digitais · Campinas</footer>
+</div>
+</body>
+</html>
